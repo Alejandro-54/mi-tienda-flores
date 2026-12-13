@@ -1,0 +1,57 @@
+{
+  "storeName": "Eternia Flores & Detalles",
+  "logo": "/assets/img/logo.png",
+  "theme": {
+    "primaryColor": "#9d174d",
+    "accentColor": "#d97706",
+    "backgroundColor": "#fffdfb"
+  },
+  "currency": "S/.",
+  "whatsapp": {
+    "phone": "51926143878",
+    "customOrderMessage": "Hola! Me gustaría cotizar un arreglo de flores eternas personalizado."
+  },
+  "hero": {
+    "title": "Detalles eternos hechos a mano con cinta satinada",
+    "subtitle": "Regala rosas y arreglos que nunca se marchitan. Diseños disponibles o personalizados a tu gusto en Nuevo Chimbote.",
+    "bannerImage": "/assets/img/banner-principal.jpg"
+  },
+  "categories": [
+    "Ramos de Rosas",
+    "Cajas de Regalo",
+    "Girasoles Eternos",
+    "Diseños Personalizados"
+  ],
+  "deliveryPoints": [
+    {
+      "name": "Óvalo de la Familia",
+      "reference": "Punto céntrico - Nuevo Chimbote (Coordinar hora)",
+      "mapUrl": "https://maps.google.com/?q=Ovalo+de+la+Familia+Nuevo+Chimbote"
+    },
+    {
+      "name": "Plaza Mayor de Nuevo Chimbote",
+      "reference": "Frente a la catedral / pileta central",
+      "mapUrl": "https://maps.google.com/?q=Plaza+Mayor+Nuevo+Chimbote"
+    },
+    {
+      "name": "Parque del Periodista",
+      "reference": "Zona de bancas principales - Nuevo Chimbote",
+      "mapUrl": "https://maps.google.com/?q=Parque+del+Periodista+Nuevo+Chimbote"
+    },
+    {
+      "name": "Parque de los Mártires",
+      "reference": "Entrada principal - Nuevo Chimbote",
+      "mapUrl": "https://maps.google.com/?q=Parque+de+los+Martires+Nuevo+Chimbote"
+    },
+    {
+      "name": "Megaplaza Chimbote",
+      "reference": "Puerta principal / Patio de comidas",
+      "mapUrl": "https://maps.google.com/?q=MegaPlaza+Chimbote"
+    }
+  ],
+  "socials": {
+    "instagram": "https://instagram.com/",
+    "tiktok": "https://tiktok.com/",
+    "facebook": "https://facebook.com/"
+  }
+}
