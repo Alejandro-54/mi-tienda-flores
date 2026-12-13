@@ -1,0 +1,132 @@
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: settings
+    label: Configuración de la Tienda (Marca, Colores y Entregas)
+    type: file
+    path: data/settings.json
+    fields:
+      - name: storeName
+        label: Nombre de la Tienda
+        type: string
+      - name: logo
+        label: Logotipo
+        type: image
+      - name: theme
+        label: Colores de la Página (Estilo Camaleón)
+        type: object
+        fields:
+          - name: primaryColor
+            label: Color Principal (Botones y Títulos)
+            type: string
+          - name: accentColor
+            label: Color Secundario (Ofertas y Destacados)
+            type: string
+          - name: backgroundColor
+            label: Color de Fondo
+            type: string
+      - name: currency
+        label: Símbolo de Moneda
+        type: string
+      - name: whatsapp
+        label: Configuración de WhatsApp
+        type: object
+        fields:
+          - name: phone
+            label: Número WhatsApp (con 51 adelante, sin +)
+            type: string
+          - name: customOrderMessage
+            label: Mensaje automático para pedidos personalizados
+            type: text
+      - name: hero
+        label: Banner Principal
+        type: object
+        fields:
+          - name: title
+            label: Título Grande
+            type: string
+          - name: subtitle
+            label: Subtítulo
+            type: text
+          - name: bannerImage
+            label: Foto del Banner
+            type: image
+      - name: categories
+        label: Categorías de Productos
+        type: string
+        list: true
+      - name: deliveryPoints
+        label: Puntos de Entrega
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nombre del Lugar
+            type: string
+          - name: reference
+            label: Referencia / Horario
+            type: string
+          - name: mapUrl
+            label: Enlace de Google Maps
+            type: string
+      - name: socials
+        label: Redes Sociales
+        type: object
+        fields:
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: tiktok
+            label: TikTok URL
+            type: string
+          - name: facebook
+            label: Facebook URL
+            type: string
+
+  - name: products
+    label: Catálogo de Productos
+    type: file
+    path: data/products.json
+    fields:
+      - name: items
+        label: Lista de Productos
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Código único (sin espacios, ej. ramo-rojo)
+            type: string
+          - name: name
+            label: Nombre del Producto
+            type: string
+          - name: category
+            label: Categoría
+            type: string
+          - name: price
+            label: Precio Actual (S/.)
+            type: number
+          - name: oldPrice
+            label: Precio Anterior (Dejar vacío si no hay oferta)
+            type: number
+          - name: image
+            label: Foto del Producto
+            type: image
+          - name: available
+            label: ¿Disponible para venta?
+            type: boolean
+          - name: colors
+            label: Colores Disponibles
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Nombre del Color (ej. Rojo Pasión)
+                type: string
+              - name: hex
+                label: Código de Color (ej. #dc2626)
+                type: string
+          - name: details
+            label: Información Adicional (Medidas, material, dedicatoria)
+            type: text
