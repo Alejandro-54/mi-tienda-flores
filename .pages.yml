@@ -130,3 +130,34 @@ content:
           - name: details
             label: Información Adicional (Medidas, material, dedicatoria)
             type: text
+            
+  - name: builder
+    label: Armador de Ramos (Precios y Extras)
+    type: file
+    path: data/builder.json
+    fields:
+      - name: noteDisclaimer
+        label: Aviso de precio aproximado
+        type: string
+      - name: flowers
+        label: Rosas (precio unitario y cantidades)
+        type: object
+        fields:
+          - name: pricePerUnit
+            label: Precio por rosa (S/.)
+            type: number
+          - name: quantities
+            label: Cantidades disponibles
+            type: number
+            list: true
+      - name: extras
+        label: Extras disponibles
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nombre del extra
+            type: string
+          - name: price
+            label: Precio (S/.)
+            type: number
