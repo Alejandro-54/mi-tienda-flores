@@ -1,37 +1,44 @@
 {
   "currency": "S/.",
-  "noteDisclaimer": "Precio aproximado sujeto a confirmación por disponibilidad.",
+  "noteDisclaimer": "Vista referencial con fotos. El acabado final puede variar según disponibilidad.",
   "bases": [
-    { "id": "papel-coreano", "name": "Papel coreano + listón", "price": 10, "color": "#f9a8d4", "kind": "wrap" },
-    { "id": "malla-decorativa", "name": "Malla decorativa + listón", "price": 12, "color": "#fbcfe8", "kind": "wrap" },
-    { "id": "caja-cilindro", "name": "Caja cilíndrica", "price": 18, "color": "#9d174d", "kind": "box" },
-    { "id": "caja-corazon", "name": "Caja corazón", "price": 22, "color": "#be123c", "kind": "box" }
+    { "id": "papel-coreano", "name": "Papel coreano + listón", "price": 10, "image": "/assets/img/builder/base-coreano.png" },
+    { "id": "malla-decorativa", "name": "Malla decorativa + listón", "price": 12, "image": "/assets/img/builder/base-malla.png" },
+    { "id": "caja-cilindro", "name": "Caja cilíndrica", "price": 18, "image": "/assets/img/builder/base-cilindro.png" },
+    { "id": "caja-corazon", "name": "Caja corazón", "price": 22, "image": "/assets/img/builder/base-corazon.png" }
   ],
   "flowers": {
     "name": "Rosas eternas (cinta satinada)",
     "pricePerUnit": 3.5,
     "quantities": [6, 12, 18, 24],
     "colors": [
-      { "name": "Rojo pasión", "hex": "#dc2626" },
-      { "name": "Rosa pastel", "hex": "#f472b6" },
-      { "name": "Vino", "hex": "#881337" },
-      { "name": "Azul rey", "hex": "#1d4ed8" },
-      { "name": "Amarillo", "hex": "#eab308" }
+      { "name": "Rojo pasión", "hex": "#dc2626", "image": "/assets/img/builder/flores-rojo.png" },
+      { "name": "Rosa pastel", "hex": "#f472b6", "image": "/assets/img/builder/flores-rosa.png" },
+      { "name": "Vino", "hex": "#881337", "image": "/assets/img/builder/flores-vino.png" },
+      { "name": "Azul rey", "hex": "#1d4ed8", "image": "/assets/img/builder/flores-azul.png" },
+      { "name": "Amarillo", "hex": "#eab308", "image": "/assets/img/builder/flores-amarillo.png" }
     ]
   },
   "ribbons": [
-    { "name": "Dorado", "hex": "#d97706" },
-    { "name": "Blanco", "hex": "#f8fafc" },
-    { "name": "Negro", "hex": "#111827" },
-    { "name": "Rosa", "hex": "#ec4899" }
+    { "name": "Dorado", "hex": "#d97706", "image": "/assets/img/builder/liston-dorado.png" },
+    { "name": "Blanco", "hex": "#f8fafc", "image": "/assets/img/builder/liston-blanco.png" },
+    { "name": "Negro", "hex": "#111827", "image": "/assets/img/builder/liston-negro.png" },
+    { "name": "Rosa", "hex": "#ec4899", "image": "/assets/img/builder/liston-rosa.png" }
   ],
   "extras": [
-    { "id": "mariposas", "name": "Mariposas decorativas", "price": 6, "badge": "🦋", "pos": "top" },
-    { "id": "perlas", "name": "Perlas / pedrería", "price": 5, "badge": "✨", "pos": "flowers" },
-    { "id": "luces", "name": "Luces LED hada", "price": 8, "badge": "💡", "pos": "wrap" },
-    { "id": "peluche", "name": "Mini peluche / personaje", "price": 15, "badge": "🧸", "pos": "center" },
-    { "id": "chocolates", "name": "Chocolates (Ferrero/similar)", "price": 14, "badge": "🍫", "pos": "side" },
-    { "id": "topper", "name": "Topper / letrero", "price": 6, "badge": "🏷️", "pos": "top2" },
-    { "id": "polaroid", "name": "Fotos Polaroid (x3)", "price": 9, "badge": "📷", "pos": "side2" }
+    { "id": "mariposas", "name": "Mariposas decorativas", "price": 6, "badge": "🦋", "image": "/assets/img/builder/extra-mariposas.png" },
+    { "id": "perlas", "name": "Perlas / pedrería", "price": 5, "badge": "✨", "image": "/assets/img/builder/extra-perlas.png" },
+    { "id": "luces", "name": "Luces LED hada", "price": 8, "badge": "💡", "image": "/assets/img/builder/extra-luces.png" },
+    { "id": "peluche", "name": "Mini peluche / personaje", "price": 15, "badge": "🧸", "image": "/assets/img/builder/extra-peluche.png" },
+    { "id": "chocolates", "name": "Chocolates (Ferrero/similar)", "price": 14, "badge": "🍫", "image": "/assets/img/builder/extra-chocolates.png" },
+    { "id": "topper", "name": "Topper / letrero", "price": 6, "badge": "🏷️", "image": "/assets/img/builder/extra-topper.png" },
+    { "id": "polaroid", "name": "Fotos Polaroid (x3)", "price": 9, "badge": "📷", "image": "/assets/img/builder/extra-polaroid.png" }
+  ],
+  "combos": [
+    {
+      "color": "Rojo pasión",
+      "extras": ["mariposas"],
+      "image": "/assets/img/builder/combo-rojo-mariposas.jpg"
+    }
   ]
 }
