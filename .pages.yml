@@ -4,85 +4,85 @@ media:
 
 content:
   - name: settings
-    label: Configuración de la Tienda (Marca, Colores y Entregas)
+    label: Configuración de la Tienda
     type: file
     path: data/settings.json
     fields:
       - name: storeName
-        label: Nombre de la Tienda
+        label: Nombre de la tienda
+        type: string
+      - name: currency
+        label: Moneda
         type: string
       - name: logo
         label: Logotipo
         type: image
       - name: theme
-        label: Colores de la Página (Estilo Camaleón)
+        label: Colores de marca
         type: object
         fields:
           - name: primaryColor
-            label: Color Principal (Botones y Títulos)
+            label: Color principal
             type: string
           - name: accentColor
-            label: Color Secundario (Ofertas y Destacados)
+            label: Color de oferta/acento
             type: string
           - name: backgroundColor
-            label: Color de Fondo
+            label: Color de fondo
             type: string
-      - name: currency
-        label: Símbolo de Moneda
-        type: string
-      - name: whatsapp
-        label: Configuración de WhatsApp
-        type: object
-        fields:
-          - name: phone
-            label: Número WhatsApp (con 51 adelante, sin +)
-            type: string
-          - name: customOrderMessage
-            label: Mensaje automático para pedidos personalizados
-            type: text
       - name: hero
-        label: Banner Principal
+        label: Banner principal
         type: object
         fields:
           - name: title
-            label: Título Grande
+            label: Título
             type: string
           - name: subtitle
             label: Subtítulo
-            type: text
+            type: string
           - name: bannerImage
-            label: Foto del Banner
+            label: Imagen del banner
             type: image
+      - name: whatsapp
+        label: WhatsApp
+        type: object
+        fields:
+          - name: phone
+            label: Número (ej. 51926143878)
+            type: string
+          - name: customOrderMessage
+            label: Mensaje pedido personalizado
+            type: string
       - name: categories
-        label: Categorías de Productos
+        label: Categorías
         type: string
         list: true
       - name: deliveryPoints
-        label: Puntos de Entrega
+        label: Puntos de entrega (Nuevo Chimbote)
         type: object
         list: true
         fields:
           - name: name
-            label: Nombre del Lugar
+            label: Nombre del punto
             type: string
           - name: reference
-            label: Referencia / Horario
+            label: Referencia
             type: string
           - name: mapUrl
             label: Enlace de Google Maps
             type: string
       - name: socials
-        label: Redes Sociales
+        label: Redes sociales
         type: object
         fields:
           - name: instagram
-            label: Instagram URL
+            label: Instagram
             type: string
           - name: tiktok
-            label: TikTok URL
+            label: TikTok
             type: string
           - name: facebook
-            label: Facebook URL
+            label: Facebook
             type: string
 
   - name: products
@@ -91,46 +91,46 @@ content:
     path: data/products.json
     fields:
       - name: items
-        label: Lista de Productos
+        label: Productos
         type: object
         list: true
         fields:
           - name: id
-            label: Código único (sin espacios, ej. ramo-rojo)
+            label: ID único (ej. ramo-01)
             type: string
           - name: name
-            label: Nombre del Producto
+            label: Nombre del arreglo
             type: string
           - name: category
             label: Categoría
             type: string
           - name: price
-            label: Precio Actual (S/.)
+            label: Precio (S/.)
             type: number
           - name: oldPrice
-            label: Precio Anterior (Dejar vacío si no hay oferta)
+            label: Precio anterior (opcional, para oferta)
             type: number
-          - name: image
-            label: Foto del Producto
-            type: image
           - name: available
-            label: ¿Disponible para venta?
+            label: Disponible
             type: boolean
+          - name: image
+            label: Foto principal
+            type: image
           - name: colors
-            label: Colores Disponibles
+            label: Colores disponibles
             type: object
             list: true
             fields:
               - name: name
-                label: Nombre del Color (ej. Rojo Pasión)
+                label: Nombre del color
                 type: string
               - name: hex
-                label: Código de Color (ej. #dc2626)
+                label: Código HEX (ej. #e11d48)
                 type: string
           - name: details
-            label: Información Adicional (Medidas, material, dedicatoria)
+            label: Descripción / medidas / tiempo
             type: text
-            
+
   - name: builder
     label: Armador de Ramos (Precios y Extras)
     type: file
