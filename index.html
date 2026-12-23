@@ -94,12 +94,16 @@
         </div>
 
         <div class="rounded-2xl bg-pink-50/60 border border-pink-100 p-4 flex items-center justify-center">
-          <svg id="builder-preview" viewBox="0 0 320 320" class="w-72 h-72">
-            <g id="layer-base"></g>
-            <g id="layer-flowers"></g>
-            <g id="layer-extras"></g>
-            <g id="layer-ribbon"></g>
-          </svg>
+          <div id="builder-preview" class="relative w-full max-w-sm aspect-square rounded-2xl bg-white/80 overflow-hidden flex items-center justify-center">
+            <img id="b-img-combo" src="" alt="Vista previa" class="hidden absolute inset-0 w-full h-full object-cover z-20" />
+            <img id="b-img-base" src="" alt="Base" class="hidden absolute inset-0 w-full h-full object-contain z-0" />
+            <img id="b-img-flowers" src="" alt="Flores" class="hidden absolute inset-0 w-full h-full object-contain z-10 transition-transform duration-200" />
+            <div id="b-img-extras" class="absolute inset-0 pointer-events-none z-20"></div>
+            <img id="b-img-ribbon" src="" alt="Listón" class="hidden absolute inset-0 w-full h-full object-contain z-30" />
+            <div id="b-img-fallback" class="hidden text-center px-6 text-xs text-gray-500 z-40">
+              Sube tus PNG transparentes a <code class="font-semibold">assets/img/builder/</code> para ver la composición fotográfica.
+            </div>
+          </div>
         </div>
         <p id="builder-disclaimer" class="text-xs text-gray-500"></p>
       </div>
@@ -465,39 +469,46 @@
 
     const FALLBACK_BUILDER = {
       currency: 'S/.',
-      noteDisclaimer: 'Precio aproximado sujeto a confirmación por disponibilidad.',
+      noteDisclaimer: 'Vista referencial con fotos. El acabado final puede variar según disponibilidad.',
       bases: [
-        { id: 'papel-coreano', name: 'Papel coreano + listón', price: 10, color: '#f9a8d4', kind: 'wrap' },
-        { id: 'malla-decorativa', name: 'Malla decorativa + listón', price: 12, color: '#fbcfe8', kind: 'wrap' },
-        { id: 'caja-cilindro', name: 'Caja cilíndrica', price: 18, color: '#9d174d', kind: 'box' },
-        { id: 'caja-corazon', name: 'Caja corazón', price: 22, color: '#be123c', kind: 'box' }
+        { id: 'papel-coreano', name: 'Papel coreano + listón', price: 10, image: '/assets/img/builder/base-coreano.png' },
+        { id: 'malla-decorativa', name: 'Malla decorativa + listón', price: 12, image: '/assets/img/builder/base-malla.png' },
+        { id: 'caja-cilindro', name: 'Caja cilíndrica', price: 18, image: '/assets/img/builder/base-cilindro.png' },
+        { id: 'caja-corazon', name: 'Caja corazón', price: 22, image: '/assets/img/builder/base-corazon.png' }
       ],
       flowers: {
         name: 'Rosas eternas (cinta satinada)',
         pricePerUnit: 3.5,
         quantities: [6, 12, 18, 24],
         colors: [
-          { name: 'Rojo pasión', hex: '#dc2626' },
-          { name: 'Rosa pastel', hex: '#f472b6' },
-          { name: 'Vino', hex: '#881337' },
-          { name: 'Azul rey', hex: '#1d4ed8' },
-          { name: 'Amarillo', hex: '#eab308' }
+          { name: 'Rojo pasión', hex: '#dc2626', image: '/assets/img/builder/flores-rojo.png' },
+          { name: 'Rosa pastel', hex: '#f472b6', image: '/assets/img/builder/flores-rosa.png' },
+          { name: 'Vino', hex: '#881337', image: '/assets/img/builder/flores-vino.png' },
+          { name: 'Azul rey', hex: '#1d4ed8', image: '/assets/img/builder/flores-azul.png' },
+          { name: 'Amarillo', hex: '#eab308', image: '/assets/img/builder/flores-amarillo.png' }
         ]
       },
       ribbons: [
-        { name: 'Dorado', hex: '#d97706' },
-        { name: 'Blanco', hex: '#f8fafc' },
-        { name: 'Negro', hex: '#111827' },
-        { name: 'Rosa', hex: '#ec4899' }
+        { name: 'Dorado', hex: '#d97706', image: '/assets/img/builder/liston-dorado.png' },
+        { name: 'Blanco', hex: '#f8fafc', image: '/assets/img/builder/liston-blanco.png' },
+        { name: 'Negro', hex: '#111827', image: '/assets/img/builder/liston-negro.png' },
+        { name: 'Rosa', hex: '#ec4899', image: '/assets/img/builder/liston-rosa.png' }
       ],
       extras: [
-        { id: 'mariposas', name: 'Mariposas decorativas', price: 6, badge: '🦋', pos: 'top' },
-        { id: 'perlas', name: 'Perlas / pedrería', price: 5, badge: '✨', pos: 'flowers' },
-        { id: 'luces', name: 'Luces LED hada', price: 8, badge: '💡', pos: 'wrap' },
-        { id: 'peluche', name: 'Mini peluche / personaje', price: 15, badge: '🧸', pos: 'center' },
-        { id: 'chocolates', name: 'Chocolates (Ferrero/similar)', price: 14, badge: '🍫', pos: 'side' },
-        { id: 'topper', name: 'Topper / letrero', price: 6, badge: '🏷️', pos: 'top2' },
-        { id: 'polaroid', name: 'Fotos Polaroid (x3)', price: 9, badge: '📷', pos: 'side2' }
+        { id: 'mariposas', name: 'Mariposas decorativas', price: 6, badge: '🦋', image: '/assets/img/builder/extra-mariposas.png' },
+        { id: 'perlas', name: 'Perlas / pedrería', price: 5, badge: '✨', image: '/assets/img/builder/extra-perlas.png' },
+        { id: 'luces', name: 'Luces LED hada', price: 8, badge: '💡', image: '/assets/img/builder/extra-luces.png' },
+        { id: 'peluche', name: 'Mini peluche / personaje', price: 15, badge: '🧸', image: '/assets/img/builder/extra-peluche.png' },
+        { id: 'chocolates', name: 'Chocolates (Ferrero/similar)', price: 14, badge: '🍫', image: '/assets/img/builder/extra-chocolates.png' },
+        { id: 'topper', name: 'Topper / letrero', price: 6, badge: '🏷️', image: '/assets/img/builder/extra-topper.png' },
+        { id: 'polaroid', name: 'Fotos Polaroid (x3)', price: 9, badge: '📷', image: '/assets/img/builder/extra-polaroid.png' }
+      ],
+      combos: [
+        {
+          color: 'Rojo pasión',
+          extras: ['mariposas'],
+          image: '/assets/img/builder/combo-rojo-mariposas.jpg'
+        }
       ]
     };
 
@@ -552,33 +563,52 @@
       const total = base.price + (qty * BUILDER.flowers.pricePerUnit) + extras.reduce((s, e) => s + e.price, 0);
       document.getElementById('builder-total').textContent = `${BUILDER.currency} ${total.toFixed(2)}`;
 
-      document.getElementById('layer-base').innerHTML = base.kind === 'box'
-        ? `<rect x="95" y="165" width="130" height="115" rx="18" fill="${base.color}" opacity="0.9" />`
-        : `<polygon points="160,295 65,145 255,145" fill="${base.color}" opacity="0.85" />`;
+      const comboImg = document.getElementById('b-img-combo');
+      const baseImg = document.getElementById('b-img-base');
+      const flowersImg = document.getElementById('b-img-flowers');
+      const ribbonImg = document.getElementById('b-img-ribbon');
+      const extrasBox = document.getElementById('b-img-extras');
+      const fallbackMsg = document.getElementById('b-img-fallback');
 
-      const count = Math.min(15, Math.max(5, Math.round(qty / 2)));
-      let flowersSvg = '';
-      for (let i = 0; i < count; i++) {
-        const angle = (i / count) * Math.PI * 2;
-        const r = i === 0 ? 0 : 38;
-        const cx = 160 + Math.cos(angle) * r;
-        const cy = 135 + Math.sin(angle) * r * 0.75;
-        flowersSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="22" fill="${fColor.hex}" stroke="#fff" stroke-width="2" />`;
+      const matchedCombo = (BUILDER.combos || []).find(c =>
+        c.color === fColor.name &&
+        JSON.stringify([...(c.extras || [])].sort()) === JSON.stringify([...selectedIds].sort())
+      );
+
+      if (matchedCombo && matchedCombo.image) {
+        comboImg.src = matchedCombo.image;
+        comboImg.classList.remove('hidden');
+        comboImg.onerror = () => comboImg.classList.add('hidden');
+      } else {
+        comboImg.classList.add('hidden');
+        comboImg.removeAttribute('src');
       }
-      document.getElementById('layer-flowers').innerHTML = flowersSvg;
 
-      const slots = {
-        top: [95, 70], top2: [225, 70], flowers: [160, 95],
-        center: [160, 150], side: [85, 165], side2: [235, 165], wrap: [160, 225]
+      const applyLayer = (el, src) => {
+        if (!src) {
+          el.classList.add('hidden');
+          return;
+        }
+        el.classList.remove('hidden');
+        el.src = src;
+        el.onerror = () => el.classList.add('hidden');
       };
-      document.getElementById('layer-extras').innerHTML = extras.map(e => {
-        const [x, y] = slots[e.pos] || [160, 120];
-        return `<circle cx="${x}" cy="${y}" r="18" fill="#ffffff" stroke="#e5e7eb" />
-                <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18">${e.badge}</text>`;
-      }).join('');
 
-      document.getElementById('layer-ribbon').innerHTML =
-        `<rect x="125" y="255" width="70" height="16" rx="8" fill="${ribbon.hex}" stroke="#e5e7eb" />`;
+      applyLayer(baseImg, base.image);
+      applyLayer(flowersImg, fColor.image);
+      applyLayer(ribbonImg, ribbon.image);
+
+      const scale = qty >= 24 ? 1.08 : qty >= 18 ? 1.03 : qty >= 12 ? 0.98 : 0.92;
+      flowersImg.style.transform = `scale(${scale})`;
+
+      extrasBox.innerHTML = extras.map(ex => `
+        <img src="${ex.image || ''}" alt="${ex.name}"
+          class="absolute inset-0 w-full h-full object-contain"
+          onerror="this.style.display='none'" />
+      `).join('');
+
+      const anyVisible = !comboImg.classList.contains('hidden') || base.image || fColor.image || ribbon.image;
+      fallbackMsg.classList.toggle('hidden', Boolean(anyVisible));
     }
 
     function sendBuilderWhatsApp() {
