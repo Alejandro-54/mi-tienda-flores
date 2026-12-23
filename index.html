@@ -78,75 +78,76 @@
     <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </main>
 
-<section id="armador" class="max-w-6xl mx-auto px-4 pb-16">
-  <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 md:p-8 grid lg:grid-cols-2 gap-8 items-start">
-    <div class="space-y-4">
-      <div class="flex items-center justify-between">
-        <div>
-          <span class="text-xs font-bold uppercase text-primary">Interactivo</span>
-          <h2 class="text-2xl font-bold text-gray-900">Arma tu ramo</h2>
+  <!-- ARMADOR INTERACTIVO -->
+  <section id="armador" class="max-w-6xl mx-auto px-4 pb-16">
+    <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 md:p-8 grid lg:grid-cols-2 gap-8 items-start">
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase text-primary">Interactivo</span>
+            <h2 class="text-2xl font-bold text-gray-900">Arma tu ramo</h2>
+          </div>
+          <div class="text-right">
+            <span class="text-xs text-gray-500 block">Valor aproximado</span>
+            <span id="builder-total" class="text-2xl font-extrabold text-primary">S/. 0.00</span>
+          </div>
         </div>
-        <div class="text-right">
-          <span class="text-xs text-gray-500 block">Valor aproximado</span>
-          <span id="builder-total" class="text-2xl font-extrabold text-primary">S/. 0.00</span>
+
+        <div class="rounded-2xl bg-pink-50/60 border border-pink-100 p-4 flex items-center justify-center">
+          <svg id="builder-preview" viewBox="0 0 320 320" class="w-72 h-72">
+            <g id="layer-base"></g>
+            <g id="layer-flowers"></g>
+            <g id="layer-extras"></g>
+            <g id="layer-ribbon"></g>
+          </svg>
         </div>
+        <p id="builder-disclaimer" class="text-xs text-gray-500"></p>
       </div>
 
-      <div class="rounded-2xl bg-pink-50/60 border border-pink-100 p-4 flex items-center justify-center">
-        <svg id="builder-preview" viewBox="0 0 320 320" class="w-72 h-72">
-          <g id="layer-base"></g>
-          <g id="layer-flowers"></g>
-          <g id="layer-extras"></g>
-          <g id="layer-ribbon"></g>
-        </svg>
+      <div class="space-y-5 text-sm">
+        <div>
+          <label class="font-semibold block mb-1">1. Base / Empaque</label>
+          <select id="b-base" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-semibold block mb-1">2. Cantidad de rosas</label>
+            <select id="b-qty" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
+          </div>
+          <div>
+            <label class="font-semibold block mb-1">Color de rosas</label>
+            <select id="b-flower-color" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-1">3. Color del listón</label>
+          <select id="b-ribbon" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-2">4. Extras / Complementos</label>
+          <div id="b-extras" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-1">Punto de entrega</label>
+          <select id="b-delivery" class="w-full border rounded-xl px-3 py-2"></select>
+        </div>
+
+        <div>
+          <label class="font-semibold block mb-1">Personaje / Nota (ej. Hello Kitty, dedicatoria)</label>
+          <input id="b-note" type="text" placeholder="Ej. Hello Kitty + tarjeta 'Feliz cumpleaños'" class="w-full border rounded-xl px-3 py-2" />
+        </div>
+
+        <button onclick="sendBuilderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold shadow">
+          Enviar diseño por WhatsApp
+        </button>
       </div>
-      <p id="builder-disclaimer" class="text-xs text-gray-500"></p>
     </div>
+  </section>
 
-    <div class="space-y-5 text-sm">
-      <div>
-        <label class="font-semibold block mb-1">1. Base / Empaque</label>
-        <select id="b-base" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div>
-          <label class="font-semibold block mb-1">2. Cantidad de rosas</label>
-          <select id="b-qty" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
-        </div>
-        <div>
-          <label class="font-semibold block mb-1">Color de rosas</label>
-          <select id="b-flower-color" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
-        </div>
-      </div>
-
-      <div>
-        <label class="font-semibold block mb-1">3. Color del listón</label>
-        <select id="b-ribbon" class="w-full border rounded-xl px-3 py-2" onchange="renderBuilder()"></select>
-      </div>
-
-      <div>
-        <label class="font-semibold block mb-2">4. Extras / Complementos</label>
-        <div id="b-extras" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-      </div>
-
-      <div>
-        <label class="font-semibold block mb-1">Punto de entrega</label>
-        <select id="b-delivery" class="w-full border rounded-xl px-3 py-2"></select>
-      </div>
-
-      <div>
-        <label class="font-semibold block mb-1">Personaje / Nota (ej. Hello Kitty, dedicatoria)</label>
-        <input id="b-note" type="text" placeholder="Ej. Hello Kitty + tarjeta 'Feliz cumpleaños'" class="w-full border rounded-xl px-3 py-2" />
-      </div>
-
-      <button onclick="sendBuilderWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3.5 rounded-xl font-bold shadow">
-        Enviar diseño por WhatsApp
-      </button>
-    </div>
-  </div>
-</section>
-  
   <!-- PUNTOS DE ENTREGA Y REDES -->
   <footer class="bg-white border-t border-gray-200 py-12">
     <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-8">
@@ -242,12 +243,10 @@
       const pData = await pRes.json();
       PRODUCTS = pData.items || [];
 
-      // Aplicar colores dinámicos
       document.documentElement.style.setProperty('--primary', SETTINGS.theme.primaryColor);
       document.documentElement.style.setProperty('--accent', SETTINGS.theme.accentColor);
       document.documentElement.style.setProperty('--bg', SETTINGS.theme.backgroundColor);
 
-      // Textos y Logo
       document.getElementById('page-title').textContent = SETTINGS.storeName;
       document.getElementById('store-name').textContent = SETTINGS.storeName;
       if (SETTINGS.logo) {
@@ -265,18 +264,12 @@
       document.getElementById('hero-whatsapp-btn').href = waCustomUrl;
       document.getElementById('footer-whatsapp-btn').href = waCustomUrl;
 
-      // Categorías
-      const cats = ['Todos', ...(SETTINGS.categories || [])];
-      document.getElementById('category-filters').innerHTML = cats.map(c => `
-        <button onclick="selectCategory('${c}')"
-          class="px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap border transition ${SELECTED_CATEGORY === c ? 'bg-primary text-white border-primary' : 'bg-white text-gray-600 border-gray-200'}">
-          ${c}
-        </button>
-      `).join('');
+      renderCategoryFilters();
 
-      // Puntos de entrega
       const deliveryList = document.getElementById('delivery-list');
       const deliverySelect = document.getElementById('cart-delivery-select');
+      deliveryList.innerHTML = '';
+      deliverySelect.innerHTML = '';
       (SETTINGS.deliveryPoints || []).forEach(pt => {
         deliveryList.innerHTML += `
           <li class="text-sm flex items-start justify-between border-b border-gray-100 pb-2">
@@ -290,18 +283,29 @@
         deliverySelect.innerHTML += `<option value="${pt.name}">${pt.name}</option>`;
       });
 
-      // Redes
       const socials = document.getElementById('social-links');
-      if (SETTINGS.socials.instagram) socials.innerHTML += `<a href="${SETTINGS.socials.instagram}" target="_blank">Instagram</a>`;
-      if (SETTINGS.socials.tiktok) socials.innerHTML += `<a href="${SETTINGS.socials.tiktok}" target="_blank">TikTok</a>`;
-      if (SETTINGS.socials.facebook) socials.innerHTML += `<a href="${SETTINGS.socials.facebook}" target="_blank">Facebook</a>`;
+      socials.innerHTML = '';
+      if (SETTINGS.socials?.instagram) socials.innerHTML += `<a href="${SETTINGS.socials.instagram}" target="_blank">Instagram</a>`;
+      if (SETTINGS.socials?.tiktok) socials.innerHTML += `<a href="${SETTINGS.socials.tiktok}" target="_blank">TikTok</a>`;
+      if (SETTINGS.socials?.facebook) socials.innerHTML += `<a href="${SETTINGS.socials.facebook}" target="_blank">Facebook</a>`;
 
       renderProducts();
     }
 
+    function renderCategoryFilters() {
+      const cats = ['Todos', ...(SETTINGS.categories || [])];
+      document.getElementById('category-filters').innerHTML = cats.map(c => `
+        <button onclick="selectCategory('${c}')"
+          class="px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap border transition ${SELECTED_CATEGORY === c ? 'bg-primary text-white border-primary' : 'bg-white text-gray-600 border-gray-200'}">
+          ${c}
+        </button>
+      `).join('');
+    }
+
     function selectCategory(cat) {
       SELECTED_CATEGORY = cat;
-      init();
+      renderCategoryFilters();
+      renderProducts();
     }
 
     function renderProducts() {
@@ -410,7 +414,7 @@
       const count = CART.reduce((acc, i) => acc + i.qty, 0);
       const total = CART.reduce((acc, i) => acc + (i.price * i.qty), 0);
       document.getElementById('cart-count').textContent = count;
-      document.getElementById('cart-total').textContent = `${SETTINGS.currency} ${total.toFixed(2)}`;
+      document.getElementById('cart-total').textContent = `${SETTINGS.currency || 'S/.'} ${total.toFixed(2)}`;
 
       const container = document.getElementById('cart-items');
       if (CART.length === 0) {
@@ -422,7 +426,7 @@
         <div class="flex items-center justify-between border-b border-gray-100 pb-2 text-sm">
           <div>
             <p class="font-semibold text-gray-800">${item.qty}x ${item.name}</p>
-            <p class="text-xs text-gray-500">Color: ${item.color} • ${SETTINGS.currency} ${(item.price * item.qty).toFixed(2)}</p>
+            <p class="text-xs text-gray-500">Color: ${item.color} • ${SETTINGS.currency || 'S/.'} ${(item.price * item.qty).toFixed(2)}</p>
           </div>
           <button onclick="removeFromCart(${idx})" class="text-xs text-red-500 font-semibold">Quitar</button>
         </div>
@@ -459,111 +463,151 @@
       window.open(url, '_blank');
     }
 
-  let BUILDER = null;
+    const FALLBACK_BUILDER = {
+      currency: 'S/.',
+      noteDisclaimer: 'Precio aproximado sujeto a confirmación por disponibilidad.',
+      bases: [
+        { id: 'papel-coreano', name: 'Papel coreano + listón', price: 10, color: '#f9a8d4', kind: 'wrap' },
+        { id: 'malla-decorativa', name: 'Malla decorativa + listón', price: 12, color: '#fbcfe8', kind: 'wrap' },
+        { id: 'caja-cilindro', name: 'Caja cilíndrica', price: 18, color: '#9d174d', kind: 'box' },
+        { id: 'caja-corazon', name: 'Caja corazón', price: 22, color: '#be123c', kind: 'box' }
+      ],
+      flowers: {
+        name: 'Rosas eternas (cinta satinada)',
+        pricePerUnit: 3.5,
+        quantities: [6, 12, 18, 24],
+        colors: [
+          { name: 'Rojo pasión', hex: '#dc2626' },
+          { name: 'Rosa pastel', hex: '#f472b6' },
+          { name: 'Vino', hex: '#881337' },
+          { name: 'Azul rey', hex: '#1d4ed8' },
+          { name: 'Amarillo', hex: '#eab308' }
+        ]
+      },
+      ribbons: [
+        { name: 'Dorado', hex: '#d97706' },
+        { name: 'Blanco', hex: '#f8fafc' },
+        { name: 'Negro', hex: '#111827' },
+        { name: 'Rosa', hex: '#ec4899' }
+      ],
+      extras: [
+        { id: 'mariposas', name: 'Mariposas decorativas', price: 6, badge: '🦋', pos: 'top' },
+        { id: 'perlas', name: 'Perlas / pedrería', price: 5, badge: '✨', pos: 'flowers' },
+        { id: 'luces', name: 'Luces LED hada', price: 8, badge: '💡', pos: 'wrap' },
+        { id: 'peluche', name: 'Mini peluche / personaje', price: 15, badge: '🧸', pos: 'center' },
+        { id: 'chocolates', name: 'Chocolates (Ferrero/similar)', price: 14, badge: '🍫', pos: 'side' },
+        { id: 'topper', name: 'Topper / letrero', price: 6, badge: '🏷️', pos: 'top2' },
+        { id: 'polaroid', name: 'Fotos Polaroid (x3)', price: 9, badge: '📷', pos: 'side2' }
+      ]
+    };
 
-async function initBuilder() {
-  const res = await fetch('./data/builder.json');
-  BUILDER = await res.json();
-  document.getElementById('builder-disclaimer').textContent = BUILDER.noteDisclaimer || '';
+    let BUILDER = null;
 
-  document.getElementById('b-base').innerHTML = BUILDER.bases
-    .map((b, i) => `<option value="${i}">${b.name} (+${BUILDER.currency} ${b.price})</option>`).join('');
+    async function initBuilder() {
+      try {
+        const res = await fetch('./data/builder.json');
+        if (!res.ok) throw new Error('No se pudo cargar builder.json');
+        BUILDER = await res.json();
+      } catch (err) {
+        BUILDER = FALLBACK_BUILDER;
+      }
 
-  document.getElementById('b-qty').innerHTML = BUILDER.flowers.quantities
-    .map(q => `<option value="${q}">${q} rosas (+${BUILDER.currency} ${(q * BUILDER.flowers.pricePerUnit).toFixed(2)})</option>`).join('');
+      document.getElementById('builder-disclaimer').textContent = BUILDER.noteDisclaimer || '';
 
-  document.getElementById('b-flower-color').innerHTML = BUILDER.flowers.colors
-    .map((c, i) => `<option value="${i}">${c.name}</option>`).join('');
+      document.getElementById('b-base').innerHTML = (BUILDER.bases || [])
+        .map((b, i) => `<option value="${i}">${b.name} (+${BUILDER.currency} ${b.price})</option>`).join('');
 
-  document.getElementById('b-ribbon').innerHTML = BUILDER.ribbons
-    .map((r, i) => `<option value="${i}">${r.name}</option>`).join('');
+      document.getElementById('b-qty').innerHTML = (BUILDER.flowers?.quantities || [])
+        .map(q => `<option value="${q}">${q} rosas (+${BUILDER.currency} ${(q * BUILDER.flowers.pricePerUnit).toFixed(2)})</option>`).join('');
 
-  document.getElementById('b-extras').innerHTML = BUILDER.extras.map(ex => `
-    <label class="flex items-center gap-2 border rounded-xl px-3 py-2 cursor-pointer">
-      <input type="checkbox" class="b-extra-chk" value="${ex.id}" onchange="renderBuilder()" />
-      <span class="flex-1">${ex.badge} ${ex.name}</span>
-      <span class="font-semibold text-primary">+${BUILDER.currency} ${ex.price}</span>
-    </label>
-  `).join('');
+      document.getElementById('b-flower-color').innerHTML = (BUILDER.flowers?.colors || [])
+        .map((c, i) => `<option value="${i}">${c.name}</option>`).join('');
 
-  const deliveryOptions = document.getElementById('cart-delivery-select').innerHTML;
-  document.getElementById('b-delivery').innerHTML = deliveryOptions;
+      document.getElementById('b-ribbon').innerHTML = (BUILDER.ribbons || [])
+        .map((r, i) => `<option value="${i}">${r.name}</option>`).join('');
 
-  renderBuilder();
-}
+      document.getElementById('b-extras').innerHTML = (BUILDER.extras || []).map(ex => `
+        <label class="flex items-center gap-2 border rounded-xl px-3 py-2 cursor-pointer">
+          <input type="checkbox" class="b-extra-chk" value="${ex.id}" onchange="renderBuilder()" />
+          <span class="flex-1">${ex.badge} ${ex.name}</span>
+          <span class="font-semibold text-primary">+${BUILDER.currency} ${ex.price}</span>
+        </label>
+      `).join('');
 
-function renderBuilder() {
-  if (!BUILDER) return;
-  const base = BUILDER.bases[Number(document.getElementById('b-base').value || 0)];
-  const qty = Number(document.getElementById('b-qty').value || 6);
-  const fColor = BUILDER.flowers.colors[Number(document.getElementById('b-flower-color').value || 0)];
-  const ribbon = BUILDER.ribbons[Number(document.getElementById('b-ribbon').value || 0)];
-  const selectedIds = [...document.querySelectorAll('.b-extra-chk:checked')].map(el => el.value);
-  const extras = BUILDER.extras.filter(e => selectedIds.includes(e.id));
+      const deliveryOptions = document.getElementById('cart-delivery-select').innerHTML;
+      document.getElementById('b-delivery').innerHTML = deliveryOptions;
 
-  const total = base.price + (qty * BUILDER.flowers.pricePerUnit) + extras.reduce((s, e) => s + e.price, 0);
-  document.getElementById('builder-total').textContent = `${BUILDER.currency} ${total.toFixed(2)}`;
+      renderBuilder();
+    }
 
-  // Capa base
-  document.getElementById('layer-base').innerHTML = base.kind === 'box'
-    ? `<rect x="95" y="165" width="130" height="115" rx="18" fill="${base.color}" opacity="0.9" />`
-    : `<polygon points="160,295 65,145 255,145" fill="${base.color}" opacity="0.85" />`;
+    function renderBuilder() {
+      if (!BUILDER) return;
+      const base = BUILDER.bases[Number(document.getElementById('b-base').value || 0)];
+      const qty = Number(document.getElementById('b-qty').value || 6);
+      const fColor = BUILDER.flowers.colors[Number(document.getElementById('b-flower-color').value || 0)];
+      const ribbon = BUILDER.ribbons[Number(document.getElementById('b-ribbon').value || 0)];
+      const selectedIds = [...document.querySelectorAll('.b-extra-chk:checked')].map(el => el.value);
+      const extras = BUILDER.extras.filter(e => selectedIds.includes(e.id));
 
-  // Capa flores (densidad según cantidad)
-  const count = Math.min(15, Math.max(5, Math.round(qty / 2)));
-  let flowersSvg = '';
-  for (let i = 0; i < count; i++) {
-    const angle = (i / count) * Math.PI * 2;
-    const r = i === 0 ? 0 : 38;
-    const cx = 160 + Math.cos(angle) * r;
-    const cy = 135 + Math.sin(angle) * r * 0.75;
-    flowersSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="22" fill="${fColor.hex}" stroke="#fff" stroke-width="2" />`;
-  }
-  document.getElementById('layer-flowers').innerHTML = flowersSvg;
+      const total = base.price + (qty * BUILDER.flowers.pricePerUnit) + extras.reduce((s, e) => s + e.price, 0);
+      document.getElementById('builder-total').textContent = `${BUILDER.currency} ${total.toFixed(2)}`;
 
-  // Capa extras (posiciones fijas para evitar choques)
-  const slots = {
-    top: [95, 70], top2: [225, 70], flowers: [160, 95],
-    center: [160, 150], side: [85, 165], side2: [235, 165], wrap: [160, 225]
-  };
-  document.getElementById('layer-extras').innerHTML = extras.map(e => {
-    const [x, y] = slots[e.pos] || [160, 120];
-    return `<circle cx="${x}" cy="${y}" r="18" fill="#ffffff" stroke="#e5e7eb" />
-            <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18">${e.badge}</text>`;
-  }).join('');
+      document.getElementById('layer-base').innerHTML = base.kind === 'box'
+        ? `<rect x="95" y="165" width="130" height="115" rx="18" fill="${base.color}" opacity="0.9" />`
+        : `<polygon points="160,295 65,145 255,145" fill="${base.color}" opacity="0.85" />`;
 
-  // Capa listón
-  document.getElementById('layer-ribbon').innerHTML =
-    `<rect x="125" y="255" width="70" height="16" rx="8" fill="${ribbon.hex}" stroke="#e5e7eb" />`;
-}
+      const count = Math.min(15, Math.max(5, Math.round(qty / 2)));
+      let flowersSvg = '';
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2;
+        const r = i === 0 ? 0 : 38;
+        const cx = 160 + Math.cos(angle) * r;
+        const cy = 135 + Math.sin(angle) * r * 0.75;
+        flowersSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="22" fill="${fColor.hex}" stroke="#fff" stroke-width="2" />`;
+      }
+      document.getElementById('layer-flowers').innerHTML = flowersSvg;
 
-function sendBuilderWhatsApp() {
-  if (!BUILDER) return;
-  const base = BUILDER.bases[Number(document.getElementById('b-base').value || 0)];
-  const qty = Number(document.getElementById('b-qty').value || 6);
-  const fColor = BUILDER.flowers.colors[Number(document.getElementById('b-flower-color').value || 0)];
-  const ribbon = BUILDER.ribbons[Number(document.getElementById('b-ribbon').value || 0)];
-  const selectedIds = [...document.querySelectorAll('.b-extra-chk:checked')].map(el => el.value);
-  const extras = BUILDER.extras.filter(e => selectedIds.includes(e.id));
-  const delivery = document.getElementById('b-delivery').value;
-  const note = document.getElementById('b-note').value.trim();
-  const total = base.price + (qty * BUILDER.flowers.pricePerUnit) + extras.reduce((s, e) => s + e.price, 0);
+      const slots = {
+        top: [95, 70], top2: [225, 70], flowers: [160, 95],
+        center: [160, 150], side: [85, 165], side2: [235, 165], wrap: [160, 225]
+      };
+      document.getElementById('layer-extras').innerHTML = extras.map(e => {
+        const [x, y] = slots[e.pos] || [160, 120];
+        return `<circle cx="${x}" cy="${y}" r="18" fill="#ffffff" stroke="#e5e7eb" />
+                <text x="${x}" y="${y + 6}" text-anchor="middle" font-size="18">${e.badge}</text>`;
+      }).join('');
 
-  const lines = [
-    'Hola! Armé este ramo en la web:',
-    `• Base: ${base.name}`,
-    `• Flores: ${qty} rosas (${fColor.name})`,
-    `• Listón: ${ribbon.name}`,
-    `• Extras: ${extras.length ? extras.map(e => e.name).join(', ') : 'Ninguno'}`,
-    `*Valor aproximado:* ${BUILDER.currency} ${total.toFixed(2)}`,
-    `*Punto de entrega:* ${delivery} (Nuevo Chimbote)`
-  ];
-  if (note) lines.push(`• Nota/Personaje: ${note}`);
+      document.getElementById('layer-ribbon').innerHTML =
+        `<rect x="125" y="255" width="70" height="16" rx="8" fill="${ribbon.hex}" stroke="#e5e7eb" />`;
+    }
 
-  window.open(`https://wa.me/${SETTINGS.whatsapp.phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
-}
-    
-    init();
+    function sendBuilderWhatsApp() {
+      if (!BUILDER) return;
+      const base = BUILDER.bases[Number(document.getElementById('b-base').value || 0)];
+      const qty = Number(document.getElementById('b-qty').value || 6);
+      const fColor = BUILDER.flowers.colors[Number(document.getElementById('b-flower-color').value || 0)];
+      const ribbon = BUILDER.ribbons[Number(document.getElementById('b-ribbon').value || 0)];
+      const selectedIds = [...document.querySelectorAll('.b-extra-chk:checked')].map(el => el.value);
+      const extras = BUILDER.extras.filter(e => selectedIds.includes(e.id));
+      const delivery = document.getElementById('b-delivery').value;
+      const note = document.getElementById('b-note').value.trim();
+      const total = base.price + (qty * BUILDER.flowers.pricePerUnit) + extras.reduce((s, e) => s + e.price, 0);
+
+      const lines = [
+        'Hola! Armé este ramo en la web:',
+        `• Base: ${base.name}`,
+        `• Flores: ${qty} rosas (${fColor.name})`,
+        `• Listón: ${ribbon.name}`,
+        `• Extras: ${extras.length ? extras.map(e => e.name).join(', ') : 'Ninguno'}`,
+        `*Valor aproximado:* ${BUILDER.currency} ${total.toFixed(2)}`,
+        `*Punto de entrega:* ${delivery} (Nuevo Chimbote)`
+      ];
+      if (note) lines.push(`• Nota/Personaje: ${note}`);
+
+      window.open(`https://wa.me/${SETTINGS.whatsapp.phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank');
+    }
+
+    init().then(() => initBuilder());
   </script>
 </body>
 </html>
