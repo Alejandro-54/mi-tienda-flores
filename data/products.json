@@ -1,18 +1,30 @@
 {
   "items": [
     {
-      "id": "ramo-12-rosas",
-      "name": "Ramo Clásico 12 Rosas Eternas",
+      "id": "ramo-10-rosas",
+      "name": "Ramo Clásico 10 Rosas Eternas",
       "category": "Ramos de Rosas",
-      "price": 45.00,
-      "oldPrice": 55.00,
-      "image": "/assets/img/ramo-12-rosas.jpg",
+      "price": 45,
+      "oldPrice": 55,
       "available": true,
+      "image": "/assets/img/flores-vino.png.png",
       "colors": [
-        { "name": "Rojo Pasión", "hex": "#dc2626" },
-        { "name": "Rosa Pastel", "hex": "#f472b6" },
-        { "name": "Azul Rey", "hex": "#1d4ed8" },
-        { "name": "Vino Elegante", "hex": "#881337" }
+        {
+          "name": "Rojo Pasión",
+          "hex": "#dc2626"
+        },
+        {
+          "name": "Rosa Pastel",
+          "hex": "#f472b6"
+        },
+        {
+          "name": "Azul Rey",
+          "hex": "#1d4ed8"
+        },
+        {
+          "name": "Vino Elegante",
+          "hex": "#881337"
+        }
       ],
       "details": "Elaborado a mano con cinta satinada de alta calidad, papel coreano impermeable y tarjeta dedicatoria incluida. Tiempo de elaboración: 1 a 2 días."
     },
@@ -20,13 +32,18 @@
       "id": "girasol-eterno-box",
       "name": "Girasol Eterno en Caja de Regalo",
       "category": "Girasoles Eternos",
-      "price": 28.00,
-      "oldPrice": null,
-      "image": "/assets/img/girasol-caja.jpg",
+      "price": 28,
       "available": true,
+      "image": "/assets/img/girasol-caja.jpg",
       "colors": [
-        { "name": "Amarillo Girasol", "hex": "#eab308" },
-        { "name": "Amarillo con Lazo Dorado", "hex": "#ca8a04" }
+        {
+          "name": "Amarillo Girasol",
+          "hex": "#eab308"
+        },
+        {
+          "name": "Amarillo con Lazo Dorado",
+          "hex": "#ca8a04"
+        }
       ],
       "details": "Girasol tejido/armado en cinta satinada con follaje decorativo en caja rígida con visor y dedicatoria personalizada."
     },
@@ -34,14 +51,23 @@
       "id": "box-corazon-san-valentin",
       "name": "Box Corazón 18 Rosas + Lazo",
       "category": "Cajas de Regalo",
-      "price": 68.00,
-      "oldPrice": 80.00,
-      "image": "/assets/img/box-corazon.jpg",
+      "price": 68,
+      "oldPrice": 80,
       "available": true,
+      "image": "/assets/img/box-corazon.jpg",
       "colors": [
-        { "name": "Rojo con Negro", "hex": "#b91c1c" },
-        { "name": "Blanco Perla", "hex": "#f3f4f6" },
-        { "name": "Lila Lavanda", "hex": "#a855f7" }
+        {
+          "name": "Rojo con Negro",
+          "hex": "#b91c1c"
+        },
+        {
+          "name": "Blanco Perla",
+          "hex": "#f3f4f6"
+        },
+        {
+          "name": "Lila Lavanda",
+          "hex": "#a855f7"
+        }
       ],
       "details": "Ideal para aniversarios y 14 de febrero. Caja en forma de corazón con 18 rosas satinadas, perlas decorativas y tarjeta."
     }
